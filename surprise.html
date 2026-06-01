@@ -1,0 +1,181 @@
+
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Surprise Letter</title>
+
+<style>
+
+/* PAGE */
+body{
+    margin:0;
+    padding:0;
+    font-family:"Segoe UI", Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+/* BACKGROUND IMAGE WITH TRANSPARENCY */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:url("images/photo1.jpeg") no-repeat center center/cover;
+    opacity:0.25;   /* transparency */
+    z-index:-1;
+}
+
+/* DIARY LETTER */
+.letter{
+    width:80%;
+    max-width:750px;
+    height:80vh;
+    overflow-y:auto;
+
+    background:rgba(255,255,255,0.9);
+    background-image: repeating-linear-gradient(
+        white,
+        white 28px,
+        #cfe3ff 29px
+    );
+
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+.letter h1{
+    text-align:center;
+    color:#ff1493;
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+/* TEXT */
+#typedText{
+    font-size:20px;
+    line-height:28px;
+    color:black;
+    white-space:pre-wrap;
+}
+
+/* IMAGE */
+.letter img{
+    display:block;
+    margin:20px auto;
+    width:200px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* BUTTONS */
+.buttons{
+    text-align:center;
+    margin-top:20px;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    background:#ff1493;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff69b4;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="letter">
+
+    <h1>💌 A Special Letter For You </h1>
+
+    <!-- TYPING TEXT -->
+    <div id="typedText"></div>
+
+    <div class="buttons">
+
+        <a href="photos.html">
+            <button>Previous</button>
+        </a>
+
+        <a href="index.html">
+            <button>Return Home</button>
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+/* SAFE EMOJI-FREE VERSION (works in all browsers) */
+let text = `
+	My Dearest Sister,
+
+	Happy Birthday to the most wonderful sister anyone could ever ask for.
+
+	Today is your special day, and I want to take a moment to tell you how much you mean to me. Sometimes I don't say it often enough, but having you in my life is one of the greatest blessings I have ever received.
+
+	From our childhood memories and silly fights to the countless moments of laughter and support, every memory with you holds a special place in my heart. You have been my companion, my protector, my teacher, and my friend. Whenever I felt lost, you were there to guide me. Whenever I felt sad, your words gave me strength.
+	
+	Your love has always been a source of comfort in my life.
+
+	No matter how much we grow up or how far life takes us, you will always be that special person who understands me without needing explanations. The bond we share is something I treasure deeply and can never replace.
+
+	On your birthday, I want you to know that you deserve all the happiness, love, and success that this world has to offer. I pray that every dream you carry in your heart comes true and that every new day brings you reasons to smile. May your life be filled with peace, good health, beautiful memories, and endless joy.
+
+	Thank you for being the amazing person you are. Thank you for loving me, supporting me, and standing by me through every stage of life. I am proud to call you my sister.
+
+	No matter what happens, I will always be grateful for you, and I will always be here for you—just as you have always been there for me.
+
+	Happy Birthday, my dear sister. May this year be your most beautiful one yet.
+
+	With all my love and affection,
+
+	Your Loving Sister
+	
+	Once Again Many More Happy Birthday.......
+
+Happy Birthday !
+`;
+
+/* typing effect */
+let i = 0;
+let speed = 25;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("typedText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+window.onload = function(){
+    typeWriter();
+};
+
+</script>
+
+</body>
+</html>
